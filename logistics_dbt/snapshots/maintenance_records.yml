@@ -6,17 +6,17 @@ snapshots:
         strategy: check
         unique_key: maintenance_id
         check_cols:
-          -truck_id
-          -maintenance_date
-          -maintenance_type
-          -odometer_reading
-          -labor_hours
-          -labor_cost
-          -parts_cost
-          -total_cost
-          -facility_location
-          -downtime_hours
-          -service_description
+          - truck_id
+          - maintenance_date
+          - maintenance_type
+          - odometer_reading
+          - labor_hours
+          - labor_cost
+          - parts_cost
+          - total_cost
+          - facility_location
+          - downtime_hours
+          - service_description
           
         dbt_valid_to_current: "to_date('9999-12-31')"
         hard_deletes: invalidate

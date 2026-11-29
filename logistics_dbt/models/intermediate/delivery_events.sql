@@ -9,6 +9,7 @@ SELECT
     de.event_type,
     de.scheduled_datetime,
     de.actual_datetime,
+    TO_CHAR(de.actual_datetime,'YYYYMMDD') :: INT AS actual_datetime_Id,
     de.detention_minutes,
     de.on_time_flag,
     de.location_city,
