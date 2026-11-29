@@ -10,10 +10,11 @@ snapshots:
          -origin_state
          -destination_city
          -destination_state
-         -distance_miles
-         -typical_transit_days
+         -typical_distance_miles
          -base_rate_per_mile
          -fuel_surcharge_rate
+         -typical_transit_days
+    
        dbt_valid_to_current: "to_date('9999-12-31')"
        hard_deletes: invalidate
        snapshot_meta_column_names:

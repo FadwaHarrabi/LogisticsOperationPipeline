@@ -5,10 +5,11 @@ SELECT
    CAST(origin_state AS VARCHAR(255)) AS origin_state,
    CAST(destination_city AS VARCHAR(255)) AS destination_city,
    CAST(destination_state AS VARCHAR(255)) AS destination_state,
-   distance_miles,
-   typical_transit_days,
+   typical_distance_miles,
    base_rate_per_mile,
-   fuel_surcharge_rate
+   fuel_surcharge_rate,
+   typical_transit_days
+   
 
 
 FROM {{source('logistics','routes')}}

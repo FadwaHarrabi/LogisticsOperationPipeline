@@ -4,7 +4,7 @@ SELECT
   
     CAST(event_id AS VARCHAR(255)) AS event_id,
     CAST(load_id AS VARCHAR(255)) AS load_id,
-    CAST(trip_id AS VARCHAR(255)) AS trup_id,
+    CAST(trip_id AS VARCHAR(255)) AS trip_id,
     CAST(event_type AS VARCHAR(255)) AS event_type,
     CAST(facility_id AS VARCHAR(255)) AS facility_id,
     scheduled_datetime,

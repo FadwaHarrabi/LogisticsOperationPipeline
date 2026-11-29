@@ -7,11 +7,12 @@ snapshots:
         unique_key: customer_id
         check_cols:
           -customer_name
-          -contract_type
-          -account_status
-          -city
-          -state
+          -customer_type
           -annual_revenue_potential
+          -credit_terms_days
+          -primary_freight_type
+          -account_status
+          -contract_start_date
         dbt_valid_to_current: "to_date('9999-12-31')"
         hard_deletes: invalidate
         snapshot_meta_column_names:

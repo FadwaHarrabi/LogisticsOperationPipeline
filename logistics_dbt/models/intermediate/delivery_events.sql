@@ -1,0 +1,16 @@
+{{ config(materialized='ephemeral') }}
+
+-- One row per delivery event. Events for the same load-trip pair have distinct event_id values but share load_id and trip_id.
+SELECT
+    de.event_id,
+    de.load_id,
+    de.trip_id,
+    de.facility_id,
+    de.event_type,
+    de.scheduled_datetime,
+    de.actual_datetime,
+    de.detention_minutes,
+    de.on_time_flag,
+    de.location_city,
+    de.location_state
+FROM {{ ref('stg_delivery_events') }} AS de

@@ -1,22 +1,22 @@
 {{ config(materialized='table') }}
 
 SELECT 
-      CAST(DRIVER_ID AS VARCHAR(255)) AS DRIVER_ID,
-      CAST(FIRST_NAME AS VARCHAR(255)) AS FIRST_NAME,
-      CAST(LAST_NAME AS VARCHAR(255)) AS LAST_NAME,
-      CAST(CONCAT(FIRST_NAME, ' ', LAST_NAME) AS VARCHAR(255))AS FULL_NAME,
-      HIRE_DATE,
-      TERMINATION_DATE,
-      CAST(LICENSE_NUMBER AS VARCHAR(255)) AS LICENSE_NUMBER,
-      CAST(LICENSE_STATE AS VARCHAR(255)) AS LICENSE_STATE,
-      DATE_OF_BIRTH,
-      CAST(HOME_TERMINAL AS VARCHAR(255)) AS HOME_TERMINAL,
-      CAST(EMPLOYMENT_STATUS AS VARCHAR(255)) AS EMPLOYMENT_STATUS,
-      CAST(CDL_CLASS AS VARCHAR(255)) AS CDL_CLASS,
-      CAST(YEARS_EXPERIENCE AS INTEGER) AS YEARS_EXPERIENCE,
+      CAST(driver_id AS VARCHAR(255)) AS driver_id,
+      CAST(first_name AS VARCHAR(255)) AS first_name,
+      CAST(last_name AS VARCHAR(255)) AS last_name,
+      CAST(CONCAT(first_name, ' ', last_name) AS VARCHAR(255)) AS full_name,
+      hire_date,
+      termination_date,
+      CAST(license_number AS VARCHAR(255)) AS license_number,
+      CAST(license_state AS VARCHAR(255)) AS license_state,
+      date_of_birth,
+      CAST(home_terminal AS VARCHAR(255)) AS home_terminal,
+      CAST(employment_status AS VARCHAR(255)) AS employment_status,
+      CAST(cdl_class AS VARCHAR(255)) AS cdl_class,
+      CAST(years_experience AS INTEGER) AS years_experience,
       CASE 
-        WHEN DATE_OF_BIRTH IS NOT NULL THEN datediff('YEAR', DATE_OF_BIRTH, CURRENT_DATE)
+        WHEN date_of_birth IS NOT NULL THEN datediff('YEAR', date_of_birth, CURRENT_DATE)
         ELSE NULL
-      END AS AGE,
+      END AS age,
 
 FROM {{ source('logistics', 'drivers') }}

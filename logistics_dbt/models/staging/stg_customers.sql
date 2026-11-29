@@ -4,14 +4,14 @@
 SELECT 
     CAST(customer_id AS VARCHAR(255)) AS customer_id,
     CAST(customer_name AS VARCHAR(255)) AS customer_name,
-    CAST(contract_type AS VARCHAR(255)) AS contract_type,
-    CAST(account_status AS INTEGER) AS account_status,
-    CAST(city AS VARCHAR(255)) AS city,
-    CAST(state AS VARCHAR(255)) AS state,
-    CAST(onboarding_date AS DATE) AS onboarding_date,
-    annual_revenue_potential,
+    CAST(customer_type AS VARCHAR(255)) AS customer_type,
+    CAST(credit_terms_days AS INTEGER) AS credit_terms_days,
+    CAST(primary_freight_type AS VARCHAR(255))  AS primary_freight_type,
+    account_status,
+    CAST(contract_start_date AS DATE) AS contract_start_date,
     CASE 
-        WHEN onboarding_date IS NULL THEN NULL
-        ELSE datediff('YEAR', onboarding_date, CURRENT_DATE)
-    END AS customer_tenure_years
+        WHEN contract_start_date IS NULL THEN NULL
+        ELSE datediff('YEAR', contract_start_date, CURRENT_DATE)
+    END AS customer_tenure_years,
+    annual_revenue_potential,
 FROM {{source('logistics', 'customers')}}

@@ -12,27 +12,24 @@ models:
         description: "The name of the customer."
         data_tests:
           - not_null
-      - name: contract_type
+      - name: customer_type
         description: "The type of contract the customer has with the company."
         data_tests:
           - not_null
           - accepted_values:
              arguments:
                values: ['Dedicated', 'Contract', 'Spot']
+      - name: credit_terms_days
+        data_tests:
+          - not_null
+      - name: primary_freight_type
+        data_tests:
+          - not_null
       - name: account_status
         description: "The status of the customer's account."
         data_tests:
           - not_null
-         
-      - name : city
-        description: "The city where the customer is located."
-        data_tests:
-          - not_null
-      - name : state
-        description: "The state where the customer is located."
-        data_tests:
-          - not_null
-      - name: onboarding_date
+      - name: contract_start_date
         description: "The date the customer was onboarded."
         data_tests:
           - not_null
