@@ -1,4 +1,4 @@
-{{config(materialized='table')}}
+{{config(materialized='view')}}
 
 -- Cleans safety incident details, involved resources, location, and damage or claim amounts.
 SELECT   

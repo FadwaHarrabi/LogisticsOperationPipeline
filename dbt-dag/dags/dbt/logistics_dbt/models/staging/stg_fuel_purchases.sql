@@ -1,4 +1,4 @@
-{{config(materialized='table')}}
+{{config(materialized='view')}}
 
 -- Cleans fuel purchase transactions and their associated trip, truck, driver, and location details.
 SELECT 

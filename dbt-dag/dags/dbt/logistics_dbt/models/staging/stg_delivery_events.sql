@@ -1,4 +1,4 @@
-{{config(materialized='table')}}
+{{config(materialized='view')}}
 
 -- Cleans event-level pickup and delivery timestamps, identifiers, locations, and service measures.
 SELECT  

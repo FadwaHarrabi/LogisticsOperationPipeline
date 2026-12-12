@@ -1,4 +1,4 @@
-{{config(materialized='table')}}
+{{config(materialized='view')}}
 
 -- Cleans trip assignments and operating measures; one row per trip.
 SELECT 

@@ -1,4 +1,4 @@
-{{ config(materialized='table') }}
+{{ config(materialized='view') }}
 
 -- Cleans driver identity, employment, license, and experience details; derives current age.
 SELECT 

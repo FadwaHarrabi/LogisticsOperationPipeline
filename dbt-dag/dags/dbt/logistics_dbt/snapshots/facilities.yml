@@ -13,7 +13,7 @@ snapshots:
         - state
         - latitude
         - longitude
-        - docks_doors
+        - dock_doors
         - capacity 
           
       dbt_valid_to_current: "to_date('9999-12-31')"

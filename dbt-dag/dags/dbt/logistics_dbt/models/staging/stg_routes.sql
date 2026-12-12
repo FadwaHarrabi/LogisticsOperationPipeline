@@ -1,4 +1,4 @@
-{{config(materialized='table')}}
+{{config(materialized='view')}}
 
 -- Cleans route endpoints, typical distance, transit time, and rate attributes.
 SELECT

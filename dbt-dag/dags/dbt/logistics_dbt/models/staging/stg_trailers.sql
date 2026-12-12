@@ -1,4 +1,4 @@
-{{ config(materialized='table') }}
+{{ config(materialized='view') }}
 
 -- Cleans trailer identification, equipment specifications, acquisition, and status details.
 SELECT 

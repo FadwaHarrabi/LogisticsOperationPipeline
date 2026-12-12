@@ -1,4 +1,4 @@
-{{config(materialized='table')}}
+{{config(materialized='view')}}
 
 -- Cleans facility identity, type, location, and capacity attributes.
 SELECT

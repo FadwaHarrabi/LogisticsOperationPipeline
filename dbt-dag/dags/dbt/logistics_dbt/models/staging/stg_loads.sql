@@ -1,4 +1,4 @@
-{{config(materialized='table')}}
+{{config(materialized='view')}}
 
 -- Cleans load booking, shipment, customer, route, and financial details; one row per load.
 SELECT 

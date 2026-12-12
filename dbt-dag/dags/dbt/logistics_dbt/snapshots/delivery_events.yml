@@ -11,8 +11,8 @@ snapshots:
          - trip_id
          - event_type
          - facility_id
-         - scheduled_time
-         - actual_time
+         - scheduled_datetime
+         - actual_datetime
          - detention_minutes
          - on_time_flag
          - location_city

@@ -1,4 +1,4 @@
-{{config(materialized='table')}}
+{{config(materialized='view')}}
 
 -- Cleans truck maintenance history, service costs, downtime, and maintenance location details.
 SELECT  

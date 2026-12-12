@@ -1,4 +1,4 @@
-{{config(materialized='table')}}
+{{config(materialized='view')}}
 
 -- Cleans truck identification, acquisition, fuel, and fleet status details.
 SELECT  

@@ -7,7 +7,7 @@ snapshots:
         strategy: check
         unique_key: truck_id
         check_cols:
-          - acquisition_cost
+          - acquisition_date
           - fuel_type
           - tank_capacity_gallons
           - status

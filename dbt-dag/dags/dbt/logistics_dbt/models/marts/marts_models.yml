@@ -1,0 +1,35 @@
+version: 2
+models: 
+  - name: dim_customers
+    config:
+      contract:
+         enforced: true
+    columns:
+      - name : customer_key
+        data_type: varchar
+        constraints:
+           - type: primary_key
+           - type: not_null
+        tests:
+          - not_null
+          - unique
+      - name : customer_id
+        data_type: varchar
+        constraints:
+           - type: not_null
+      - name: customer_name
+        data_type: varchar
+      - name: customer_type
+        data_type: varchar
+      - name: credit_terms_days
+        data_type: number(38,0)
+      - name: primary_freight_type
+        data_type: varchar
+      - name: account_status
+        data_type: varchar
+      - name: contract_start_date
+        data_type: date
+      - name: customer_tenure_years
+        data_type: number(18,2)
+      - name: annual_revenue_potential
+        data_type: number(18,2) 

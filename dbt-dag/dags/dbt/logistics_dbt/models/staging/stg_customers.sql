@@ -1,4 +1,4 @@
-{{ config(materialized='table') }}
+{{ config(materialized='view') }}
 
 -- Cleans customer account and contract data; calculates tenure from the contract start date.
 SELECT 
@@ -13,5 +13,5 @@ SELECT
         WHEN contract_start_date IS NULL THEN NULL
         ELSE datediff('YEAR', contract_start_date, CURRENT_DATE)
     END AS customer_tenure_years,
-    annual_revenue_potential,
+    annual_revenue_potential
 FROM {{source('logistics', 'customers')}}
