@@ -33,3 +33,368 @@ models:
         data_type: number(18,2)
       - name: annual_revenue_potential
         data_type: number(18,2) 
+  - name: dim_drivers
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: driver_key
+        data_type: varchar
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - not_null
+          - unique
+      - name: driver_id
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: first_name
+        data_type: varchar
+      - name: last_name
+        data_type: varchar
+      - name: full_name
+        data_type: varchar
+      - name: hire_date
+        data_type: date
+      - name: termination_date
+        data_type: date
+      - name: license_number
+        data_type: varchar
+      - name: license_state
+        data_type: varchar
+      - name: date_of_birth
+        data_type: date
+      - name: home_terminal
+        data_type: varchar
+      - name: employment_status
+        data_type: varchar
+      - name: cdl_class
+        data_type: varchar
+      - name: years_experience
+        data_type: integer
+      - name: age
+        data_type: integer
+  - name: dim_trucks
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: truck_key
+        data_type: varchar
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - not_null
+          - unique
+      - name: truck_id
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: unit_number
+        data_type: varchar
+      - name: make
+        data_type: varchar
+      - name: model_year
+        data_type: integer
+      - name: vin
+        data_type: varchar
+      - name: acquisition_date
+        data_type: date
+      - name: acquisition_mileage
+        data_type: integer
+      - name: fuel_type
+        data_type: varchar
+      - name: tank_capacity_gallons
+        data_type: varchar
+      - name: status
+        data_type: varchar
+      - name: home_terminal
+        data_type: varchar
+ 
+  - name: dim_trailers
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: trailer_key
+        data_type: varchar
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - not_null
+          - unique
+      - name: trailer_id
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: trailer_number
+        data_type: integer
+      - name: trailer_type
+        data_type: varchar
+      - name: length_feet
+        data_type: integer
+      - name: model_year
+        data_type: integer
+      - name: vin
+        data_type: varchar
+      - name: acquisition_date
+        data_type: date
+      - name: status
+        data_type: varchar
+      - name: current_location
+        data_type: varchar
+  - name: dim_routes
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: routes_key
+        data_type: varchar
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - not_null
+          - unique
+      - name: route_id
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: origin_city
+        data_type: varchar
+      - name: origin_state
+        data_type: varchar
+      - name: destination_city
+        data_type: varchar
+      - name: destination_state
+        data_type: varchar
+      - name: typical_distance_miles
+        data_type: numeric(8,2)
+      - name: base_rate_per_mile
+        data_type: numeric(8,2)
+      - name: fuel_surcharge_rate
+        data_type: numeric(8,2)
+      - name: typical_transit_days
+        data_type: integer
+  - name: dim_trips
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: trips_key
+        data_type: varchar
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - not_null
+          - unique
+      - name: trip_id
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: dispatch_date
+        data_type: timestamp_ntz
+      - name: actual_distance_miles
+        data_type: number(8,2)
+      - name: actual_duration_hours
+        data_type: number(8,2)
+      - name: fuel_gallons_used
+        data_type: number(8,2)
+      - name: average_mpg
+        data_type: number(5,2)
+      - name: idle_time_hours
+        data_type: number(8,2)
+      - name: trip_status
+        data_type: varchar
+  - name: dim_safety_incidents
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: safety_incident_key
+        data_type: varchar
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - not_null
+          - unique
+      - name: incident_id
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: incident_date
+        data_type: timestamp_ntz
+      - name: incident_type
+        data_type: varchar
+      - name: location_city
+        data_type: varchar
+      - name: location_state
+        data_type: varchar
+      - name: at_fault_flag
+        data_type: boolean
+      - name: injury_flag
+        data_type: boolean
+      - name: vehicle_damage_cost
+        data_type: number(12,2)
+      - name: cargo_damage_cost
+        data_type: number(12,2)
+      - name: claim_amount
+        data_type: number(12,2)
+      - name: preventable_flag
+        data_type: boolean
+      - name: description
+        data_type: varchar
+  - name: dim_maintenance
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: maintenance_key
+        data_type: varchar
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - not_null
+          - unique
+      - name: maintenance_id
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: maintenance_date
+        data_type: date
+      - name: maintenance_type
+        data_type: varchar
+      - name: odometer_reading
+        data_type: integer
+      - name: labor_hours
+        data_type: number(8,2)
+      - name: labor_cost
+        data_type: number(10,2)
+      - name: parts_cost
+        data_type: number(10,2)
+      - name: total_cost
+        data_type: number(10,2)
+      - name: facility_location
+        data_type: varchar
+      - name: downtime_hours
+        data_type: number(8,2)
+      - name: service_description
+        data_type: varchar
+  - name: dim_loads
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: load_key
+        data_type: varchar
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - not_null
+          - unique
+      - name: load_id
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: load_date
+        data_type: date
+      - name: load_type
+        data_type: varchar
+      - name: weight_lbs
+        data_type: number(10,2)
+      - name: pieces
+        data_type: integer
+      - name: revenue
+        data_type: number(12,2)
+      - name: fuel_surcharge
+        data_type: number(10,2)
+      - name: accessorial_charges
+        data_type: number(10,2)
+      - name: load_status
+        data_type: varchar
+      - name: booking_type
+        data_type: varchar
+  - name: dim_date
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: Id
+        data_type: integer
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - not_null
+          - unique
+      - name: FullDate
+        data_type: date
+      - name: Year
+        data_type: integer
+      - name: Quarter
+        data_type: integer
+      - name: Month
+        data_type: integer
+      - name: DayOfMonth
+        data_type: integer
+      - name: MonthName
+        data_type: varchar
+      - name: DayName
+        data_type: varchar
+  - name: dim_delivery_event_type
+    config:
+      contract:
+         enforced: true
+    columns:
+      - name : delivery_event_key
+        data_type: varchar
+        constraints:
+           - type: primary_key
+           - type: not_null
+        tests:
+          - not_null
+          - unique
+    
+      - name : event_type
+        data_type: varchar
+  - name: dim_facilities
+    config:
+      contract:
+          enforced: true
+    columns:
+      - name : facility_key
+        data_type: varchar
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - not_null
+          - unique
+      - name : facility_id
+        data_type: varchar  
+        constraints:
+          - type: not_null
+      - name : facility_name
+        data_type: varchar
+      - name : facility_type
+        data_type: varchar
+      - name : city
+        data_type: varchar
+      - name : state
+        data_type: varchar
+      - name : latitude
+        data_type: number(18,2)
+      - name : longitude
+        data_type: number(18,2)
+      - name : dock_doors
+        data_type: integer
+      - name : capacity
+        data_type: VARCHAR

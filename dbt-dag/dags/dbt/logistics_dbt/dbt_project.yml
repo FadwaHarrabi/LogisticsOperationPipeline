@@ -14,7 +14,7 @@ clean-targets:
 seeds:
   # Builds seeds into '<your_schema_name>_raw'
   logistics_dbt:
-    +schema: raw
+    +schema: seeds
 
 snapshots:
   # Builds snapshots into '<your_schema_name>_snapshots'

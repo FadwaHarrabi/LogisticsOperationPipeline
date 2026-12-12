@@ -10,7 +10,7 @@ SELECT
    typical_distance_miles,
    base_rate_per_mile,
    fuel_surcharge_rate,
-   typical_transit_days
+   CAST(typical_transit_days AS INTEGER) AS typical_transit_days
    
 
 

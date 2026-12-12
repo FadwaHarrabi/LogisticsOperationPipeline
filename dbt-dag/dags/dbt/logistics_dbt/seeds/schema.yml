@@ -1,0 +1,7 @@
+version: 2
+seeds:
+  - name: raw_state_city
+    config:
+      column_types:
+        state_name: varchar
+        city_name: varchar

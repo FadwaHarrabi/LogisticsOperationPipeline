@@ -5,7 +5,7 @@
 
 
 WITH src AS (
-    SELECT 
+    SELECT DISTINCT
         customer_id,
         customer_name,
         customer_type,
@@ -18,7 +18,7 @@ WITH src AS (
 FROM {{ref('stg_customers')}}
 union all 
 select 
-       'UNKNOWN',
+        'unknown',
         'Unknown',
         'Unknown',
         null::integer,
