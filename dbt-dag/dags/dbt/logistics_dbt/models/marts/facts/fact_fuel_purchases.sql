@@ -10,8 +10,7 @@ select fp.fuel_purchase_id,
        fp.purchase_date,
        fp.gallons,
        fp.price_per_gallon,
-       fp.total_cost,
-       fp.fuel_card_number
+       fp.total_cost
 from {{ref('fuel_purchases')}} as fp 
 left join {{ref('dim_trips')}} as dt
 on fp.trip_id = dt.trip_id

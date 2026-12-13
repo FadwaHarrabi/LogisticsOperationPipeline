@@ -54,8 +54,7 @@ models:
         data_tests:
           - not_null
           - accepted_values: 
-              arguments:
-                  values: ["Active", "Terminated"]
+              values: ["Active", "Terminated"]
 
       - name: cdl_class
         description: "The CDL class of the driver."

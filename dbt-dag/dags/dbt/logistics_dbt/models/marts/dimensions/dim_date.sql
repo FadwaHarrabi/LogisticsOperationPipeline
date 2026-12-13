@@ -2,8 +2,8 @@
 WITH days AS (
     {{ dbt_utils.date_spine(
         datepart = "day",
-        start_date = "cast('2016-01-01' as date)",
-        end_date   = "cast('2021-01-01' as date)"
+        start_date = "cast('2015-01-01' as date)",
+        end_date   = "cast('2027-01-01' as date)"
     ) }}
 )
 

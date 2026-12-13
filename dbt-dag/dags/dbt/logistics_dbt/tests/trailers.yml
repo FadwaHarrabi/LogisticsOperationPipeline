@@ -17,8 +17,7 @@ models:
         data_tests:
           - not_null
           - accepted_values :
-              arguments:
-                values: ['Refrigerated', 'Dry Van']
+              values: ['Refrigerated', 'Dry Van']
       - name: length_feet
         description: "The length of the trailer in feet."
         data_tests:
@@ -28,10 +27,9 @@ models:
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
-              arguments:
-                min_value: 2015
-                max_value: 2024
-                inclusive: true
+              min_value: 2015
+              max_value: 2024
+              inclusive: true
       - name: vin
         description: "The Vehicle Identification Number (VIN) of the trailer."
         data_tests:
@@ -46,8 +44,7 @@ models:
         data_tests:
           - not_null
           - accepted_values :
-              arguments:
-                values: ['Active']
+              values: ['Active']
       - name: current_location
         description: "The current location of the trailer."
         data_tests:
