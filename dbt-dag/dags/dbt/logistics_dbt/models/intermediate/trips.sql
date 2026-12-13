@@ -1,7 +1,7 @@
 {{config(materialized='ephemeral')}}
 
 -- Prepares trip performance data and adds a YYYYMMDD key for the dispatch date.
-SELECT 
+SELECT distinct 
     tr.trip_id,
     tr.load_id,
     tr.driver_id,

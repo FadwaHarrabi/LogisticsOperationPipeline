@@ -1,7 +1,7 @@
 {{config(materialized='ephemeral')}}
 
 -- Prepares fuel purchase measures and adds a YYYYMMDD key for the purchase date.
-SELECT 
+SELECT distinct 
        fp.fuel_purchase_id,
        fp.trip_id,
        fp.truck_id,

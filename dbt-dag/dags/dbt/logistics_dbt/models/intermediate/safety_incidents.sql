@@ -1,7 +1,7 @@
 {{config(materialized='ephemeral')}}
 
 -- Prepares incident details and costs and adds a YYYYMMDD key for the incident date.
-SELECT 
+SELECT distinct
      fi.incident_id,
      fi.truck_id,
      fi.trip_id,

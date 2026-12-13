@@ -1,7 +1,7 @@
 {{config(materialized='ephemeral')}}
 
 -- Prepares load measures and adds a YYYYMMDD key for the load date.
-SELECT 
+SELECT distinct 
         lds.load_id,
         lds.customer_id,
         lds.route_id,
