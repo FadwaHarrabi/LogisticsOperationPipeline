@@ -1,0 +1,30 @@
+name: DCM
+on:
+  pull_request:
+    branches: [main]
+    paths: ['dcm/**', '.github/workflows/dcm.yml']
+  push:
+    branches: [main]
+    paths: ['dcm/**', '.github/workflows/dcm.yml']
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  dcm:
+    runs-on: ubuntu-latest
+    environment: DEV
+    defaults:
+      run:
+        working-directory: dcm
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: snowflakedb/snowflake-actions@v3
+        with:
+          use-oidc: true
+      - run: snow dcm plan --target DEV -x
+      - if: github.event_name == 'push'
+        run: snow dcm deploy --target DEV -x    
