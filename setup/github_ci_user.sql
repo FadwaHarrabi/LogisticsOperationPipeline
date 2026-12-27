@@ -7,7 +7,7 @@ ALTER USER github_ci SET
   WORKLOAD_IDENTITY = (
     TYPE = OIDC
     ISSUER = 'https://token.actions.githubusercontent.com'
-    SUBJECT = 'repo:FadwaHarrabi/LogisticsOperationPipeline:environment:DEV'
+    SUBJECT = 'repo:FadwaHarrabi@142733588/LogisticsOperationPipeline@1461908647:environment:DEV'
   );
 
 GRANT ROLE ACCOUNTADMIN TO USER github_ci;
