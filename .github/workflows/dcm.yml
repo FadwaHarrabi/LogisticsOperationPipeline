@@ -2,10 +2,10 @@ name: DCM
 on:
   pull_request:
     branches: [main]
-    paths: ['dcm/**', '.github/workflows/dcm.yml']
+    paths: ['dcm_logistics/**', '.github/workflows/dcm.yml']
   push:
     branches: [main]
-    paths: ['dcm/**', '.github/workflows/dcm.yml']
+    paths: ['dcm_logistics/**', '.github/workflows/dcm.yml']
 
 permissions:
   id-token: write
@@ -17,7 +17,7 @@ jobs:
     environment: DEV
     defaults:
       run:
-        working-directory: dcm
+        working-directory: dcm_logistics
     env:
       SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
     steps:
