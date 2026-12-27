@@ -1,5 +1,6 @@
 name: DCM
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths: ['dcm_logistics/**', '.github/workflows/dcm.yml']
@@ -26,5 +27,5 @@ jobs:
         with:
           use-oidc: true
       - run: snow dcm plan --target DEV -x
-      - if: github.event_name == 'push'
-        run: snow dcm deploy --target DEV -x    
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: snow dcm deploy --target DEV -x
