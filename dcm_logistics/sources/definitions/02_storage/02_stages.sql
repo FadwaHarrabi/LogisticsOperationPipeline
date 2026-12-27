@@ -7,9 +7,6 @@ STORAGE_ALLOWED_LOCATIONS = (
     's3://logistics-operation/logistics/',
     's3://logistics-operation/landing_zone/'
   );
-
-
-
 DEFINE STAGE logistics.logistics.logistics_stage
 URL = 's3://logistics-operation/landing_zone/'
 STORAGE_INTEGRATION=s3_dms_int
