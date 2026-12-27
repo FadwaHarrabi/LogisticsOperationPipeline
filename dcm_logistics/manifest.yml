@@ -1,0 +1,21 @@
+manifest_version: 2
+type: DCM_PROJECT
+default_target: DEV
+
+targets:
+  DEV:
+    account_identifier: BAEIUHQ-BS21466
+    project_name: dcm_control.dcm.analytics_dev
+    project_owner: ACCOUNTADMIN
+    templating_config: DEV
+templating:
+  defaults:
+    database: logistics
+    load_wh_size: X-SMALL
+    auto_suspend_seconds: 60
+    retention_days: 1
+    enable_date_quality: false
+  configurations:
+    DEV:
+      env_suffix: _DEV
+      environment: DEV
