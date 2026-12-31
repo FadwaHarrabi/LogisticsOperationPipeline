@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180" role="img" aria-labelledby="title description">
+  <title id="title">Logistics operations data platform</title>
+  <desc id="description">Logistics CSVs flow through AWS IAM and the AWS CLI into an Amazon S3 landing zone. AWS Glue catalogs the files for Athena exploration. Snowflake reads the same S3 data through an external stage, loads raw tables, and transforms data with dbt orchestrated by Airflow. GitHub Actions uses OIDC to plan and deploy Snowflake DCM changes. A security and operations layer spans the platform.</desc>
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#edf6fa"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb24c"/>
+      <stop offset="1" stop-color="#ed7b2f"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b7bff"/>
+      <stop offset="1" stop-color="#6551d9"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4bd1bd"/>
+      <stop offset="1" stop-color="#149b91"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#66b9ff"/>
+      <stop offset="1" stop-color="#3976dc"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8bd98d"/>
+      <stop offset="1" stop-color="#36a36e"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#43586b"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#5368c8"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #1d3042; }
+      .title { font-size: 34px; font-weight: 750; letter-spacing: -.5px; }
+      .subtitle { font-size: 16px; fill: #597083; }
+      .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 2px; fill: #de7a37; }
+      .zone { font-size: 13px; font-weight: 800; letter-spacing: 1.5px; fill: #cf7133; }
+      .node-title { font-size: 18px; font-weight: 700; }
+      .copy { font-size: 13px; fill: #4a6275; }
+      .small { font-size: 11px; fill: #647a8b; }
+      .tag { font-size: 9px; font-weight: 800; letter-spacing: .8px; }
+      .security-heading { fill: #9fb4c5; }
+      .security-label { fill: #ffffff; }
+      .flow { fill: none; stroke: #43586b; stroke-width: 2.6; marker-end: url(#arrow); }
+      .deploy { fill: none; stroke: #5368c8; stroke-width: 2.8; stroke-dasharray: 8 7; marker-end: url(#arrow-blue); }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1180" fill="url(#page)"/>
+  <circle cx="1685" cy="55" r="95" fill="#e1f3f5" opacity=".8"/>
+  <circle cx="1645" cy="25" r="55" fill="#d9e8ff" opacity=".7"/>
+  <text x="54" y="38" class="eyebrow">LOGISTICS DATA PLATFORM / ARCHITECTURE BLUEPRINT</text>
+  <text x="54" y="82" class="title">From raw dispatch data to confident decisions.</text>
+  <text x="56" y="111" class="subtitle">A complete path for landing, cataloging, transforming, governing, and exploring logistics data.</text>
+
+  <rect x="235" y="150" width="240" height="630" rx="14" fill="#ffffff" stroke="#ef9a53" stroke-width="2.5" stroke-dasharray="3 7"/>
+  <rect x="257" y="135" width="136" height="28" rx="14" fill="#fff1e2"/>
+  <text x="276" y="154" class="zone">INGESTION</text>
+
+  <rect x="500" y="150" width="880" height="630" rx="14" fill="#e4f9fb" stroke="#ef9a53" stroke-width="2.5" stroke-dasharray="3 7"/>
+  <rect x="522" y="135" width="343" height="28" rx="14" fill="#fff1e2"/>
+  <text x="542" y="154" class="zone">STORAGE, CATALOGING &amp; PROCESSING</text>
+
+  <rect x="1405" y="150" width="355" height="630" rx="14" fill="#e4f9fb" stroke="#ef9a53" stroke-width="2.5" stroke-dasharray="3 7"/>
+  <rect x="1427" y="135" width="160" height="28" rx="14" fill="#fff1e2"/>
+  <text x="1447" y="154" class="zone">CONSUMPTION</text>
+
+  <rect x="35" y="312" width="165" height="200" rx="15" fill="#ffffff" stroke="#c6d5df" stroke-width="2"/>
+  <rect x="35" y="312" width="165" height="8" rx="4" fill="#516b83"/>
+  <rect x="83" y="343" width="68" height="68" rx="19" fill="#e9f0f6"/>
+  <path d="M102 357 h31 l9 9 v36 h-40 z M133 357 v11 h9 M109 377 h25 M109 386 h25 M109 395 h19" fill="none" stroke="#48647b" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="55" y="444" class="node-title">Source data</text>
+  <text x="55" y="468" class="copy">14 logistics CSVs</text>
+  <text x="55" y="490" class="small">Data/</text>
+
+  <rect x="265" y="205" width="180" height="145" rx="14" fill="#ffffff" stroke="#f1c48f" stroke-width="1.8"/>
+  <rect x="283" y="222" width="42" height="42" rx="13" fill="url(#orange)"/>
+  <path d="M296 243 l7 7 12-15" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="283" y="286" class="node-title">AWS IAM</text>
+  <text x="283" y="311" class="copy">Identity Center / role</text>
+  <text x="283" y="333" class="small">Scoped S3 permissions</text>
+  <rect x="354" y="219" width="75" height="19" rx="9" fill="#fff1e2"/>
+  <text x="364" y="232" class="tag" fill="#a9541e">SETUP STEP</text>
+
+  <rect x="265" y="420" width="180" height="165" rx="14" fill="#ffffff" stroke="#f1c48f" stroke-width="1.8"/>
+  <rect x="333" y="440" width="46" height="39" rx="6" fill="#263c50"/>
+  <path d="M343 451 l7 7-7 7 M355 465 h14" fill="none" stroke="#80e3ce" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="283" y="511" class="node-title">AWS CLI</text>
+  <text x="283" y="536" class="copy">Upload each CSV to</text>
+  <text x="283" y="557" class="copy">its dataset prefix</text>
+  <text x="283" y="576" class="small">landing_zone/&lt;table&gt;/</text>
+  <path d="M200 411 H246 V500 H258" class="flow"/>
+  <path d="M355 350 V413" class="flow"/>
+
+  <rect x="535" y="375" width="205" height="190" rx="16" fill="#ffffff" stroke="#e6c46e" stroke-width="2"/>
+  <rect x="535" y="375" width="205" height="8" rx="4" fill="url(#orange)"/>
+  <circle cx="637" cy="431" r="34" fill="#fff4d6"/>
+  <path d="M608 421 q29-17 58 0 v29 q-29 17-58 0 z M608 421 q29 17 58 0 M608 435 q29 17 58 0" fill="none" stroke="#d28a22" stroke-width="2.6"/>
+  <text x="562" y="490" class="node-title">Amazon S3</text>
+  <text x="562" y="514" class="copy">Private landing bucket</text>
+  <text x="562" y="538" class="small">s3://&lt;bucket&gt;/landing_zone/</text>
+  <rect x="617" y="391" width="105" height="19" rx="9" fill="#fff2d6"/>
+  <text x="630" y="404" class="tag" fill="#975d13">LANDING ZONE</text>
+  <path d="M445 502 H527" class="flow"/>
+
+  <rect x="785" y="190" width="560" height="200" rx="16" fill="#d9f3f7" stroke="#a3d8df" stroke-width="1.5"/>
+  <text x="810" y="218" class="zone" fill="#317e87">AWS GLUE: DISCOVER &amp; CATALOG</text>
+  <rect x="810" y="242" width="225" height="116" rx="13" fill="#ffffff" stroke="#a8d1d6" stroke-width="1.7"/>
+  <rect x="830" y="261" width="44" height="44" rx="13" fill="#e7f6f7"/>
+  <circle cx="850" cy="281" r="11" fill="none" stroke="#258f98" stroke-width="2.5"/>
+  <path d="M858 289 l9 9 M840 281 h20 M850 271 v20" stroke="#258f98" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="886" y="278" class="node-title">Glue crawler</text>
+  <text x="886" y="303" class="copy">Scans CSV folders</text>
+  <text x="830" y="335" class="small">Infers schemas and tables</text>
+  <rect x="1080" y="242" width="240" height="116" rx="13" fill="#ffffff" stroke="#a8d1d6" stroke-width="1.7"/>
+  <rect x="1100" y="261" width="44" height="44" rx="13" fill="#e7f6f7"/>
+  <path d="M1111 270 h22 v26 h-22 z M1116 276 h13 M1116 282 h13 M1116 288 h9" fill="none" stroke="#258f98" stroke-width="2"/>
+  <text x="1157" y="278" class="node-title">Glue Catalog</text>
+  <text x="1157" y="303" class="copy">Database + metadata</text>
+  <text x="1100" y="335" class="small">Crawler-managed definitions</text>
+  <rect x="928" y="226" width="92" height="18" rx="9" fill="#fff1e2"/>
+  <text x="940" y="239" class="tag" fill="#a9541e">SETUP STEP</text>
+  <path d="M740 420 H765 V300 H803" class="flow"/>
+  <path d="M1035 300 H1073" class="flow"/>
+
+  <rect x="1435" y="210" width="295" height="185" rx="16" fill="#ffffff" stroke="#e6c46e" stroke-width="1.8"/>
+  <rect x="1435" y="210" width="295" height="8" rx="4" fill="url(#orange)"/>
+  <circle cx="1490" cy="271" r="31" fill="#fff2d6"/>
+  <rect x="1474" y="278" width="8" height="14" rx="2" fill="#d28a22"/>
+  <rect x="1487" y="264" width="8" height="28" rx="2" fill="#d28a22"/>
+  <rect x="1500" y="252" width="8" height="40" rx="2" fill="#d28a22"/>
+  <text x="1535" y="266" class="node-title">Amazon Athena</text>
+  <text x="1535" y="291" class="copy">Explore with SQL</text>
+  <text x="1460" y="332" class="copy">Query catalog tables over S3</text>
+  <text x="1460" y="357" class="small">Configure a private results location</text>
+  <rect x="1615" y="226" width="92" height="18" rx="9" fill="#fff1e2"/>
+  <text x="1627" y="239" class="tag" fill="#a9541e">SETUP STEP</text>
+  <path d="M1345 300 H1427" class="flow"/>
+
+  <path d="M637 565 V620 H777 V636" class="flow"/>
+  <rect x="785" y="455" width="560" height="298" rx="16" fill="#e6faf3" stroke="#9bd5c0" stroke-width="1.5"/>
+  <text x="810" y="484" class="zone" fill="#287e68">SNOWFLAKE: LOAD, TRANSFORM &amp; SERVE</text>
+
+  <rect x="810" y="525" width="165" height="170" rx="13" fill="#ffffff" stroke="#a8d4c3" stroke-width="1.7"/>
+  <rect x="830" y="545" width="42" height="42" rx="13" fill="#e5f7ef"/>
+  <path d="M838 558 q13-9 26 0 v16 q-13 9-26 0 z M838 558 q13 9 26 0 M838 566 q13 9 26 0" fill="none" stroke="#25866b" stroke-width="2"/>
+  <text x="830" y="615" class="node-title">External stage</text>
+  <text x="830" y="639" class="copy">S3 integration</text>
+  <text x="830" y="661" class="small">Role-based access</text>
+
+  <rect x="1015" y="525" width="165" height="170" rx="13" fill="#ffffff" stroke="#a8d4c3" stroke-width="1.7"/>
+  <rect x="1035" y="545" width="42" height="42" rx="13" fill="#e5f7ef"/>
+  <ellipse cx="1056" cy="555" rx="13" ry="5" fill="none" stroke="#25866b" stroke-width="2"/>
+  <path d="M1043 555 v20 q13 9 26 0 v-20 M1043 565 q13 9 26 0" fill="none" stroke="#25866b" stroke-width="2"/>
+  <text x="1035" y="615" class="node-title">Raw tables</text>
+  <text x="1035" y="639" class="copy">COPY INTO from S3</text>
+  <text x="1035" y="661" class="small">Operational datasets</text>
+
+  <rect x="1220" y="525" width="105" height="170" rx="13" fill="#ffffff" stroke="#a8d4c3" stroke-width="1.7"/>
+  <rect x="1249" y="545" width="42" height="42" rx="13" fill="#e5f7ef"/>
+  <circle cx="1270" cy="566" r="13" fill="none" stroke="#25866b" stroke-width="2"/>
+  <path d="M1270 557 v10 l7 4" fill="none" stroke="#25866b" stroke-width="2" stroke-linecap="round"/>
+  <text x="1232" y="615" class="node-title">Airflow</text>
+  <text x="1232" y="639" class="copy">Daily DAG</text>
+  <text x="1232" y="661" class="small">Runs dbt</text>
+  <rect x="1233" y="674" width="78" height="18" rx="9" fill="#e5f7ef"/>
+  <text x="1245" y="687" class="tag" fill="#287e68">COSMOS</text>
+
+  <path d="M975 610 H1007" class="flow"/>
+  <path d="M1180 610 H1212" class="flow"/>
+  <text x="827" y="724" class="small">dbt staging → intermediate → dimensions / facts</text>
+
+  <rect x="1435" y="500" width="295" height="205" rx="16" fill="#ffffff" stroke="#a8d4c3" stroke-width="1.8"/>
+  <rect x="1435" y="500" width="295" height="8" rx="4" fill="url(#green)"/>
+  <circle cx="1490" cy="561" r="31" fill="#e5f7ef"/>
+  <rect x="1474" y="568" width="8" height="15" rx="2" fill="#278466"/>
+  <rect x="1487" y="553" width="8" height="30" rx="2" fill="#278466"/>
+  <rect x="1500" y="541" width="8" height="42" rx="2" fill="#278466"/>
+  <text x="1535" y="557" class="node-title">Analytics marts</text>
+  <text x="1535" y="582" class="copy">Curated tables</text>
+  <text x="1460" y="625" class="copy">Dimensions and facts for</text>
+  <text x="1460" y="648" class="copy">fleet, drivers, routes, delivery</text>
+  <text x="1460" y="680" class="small">Ready for reporting and decisions</text>
+  <path d="M1325 610 H1427" class="flow"/>
+
+  <rect x="235" y="825" width="1150" height="160" rx="15" fill="#f3f5ff" stroke="#7f8bd8" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="258" y="810" width="520" height="28" rx="14" fill="#e9ebff"/>
+  <text x="278" y="829" class="zone" fill="#5368c8">SNOWFLAKE DCM CI/CD / INDEPENDENT OF DAILY DBT</text>
+
+  <rect x="270" y="866" width="265" height="82" rx="13" fill="#ffffff" stroke="#bdc4ee" stroke-width="1.8"/>
+  <rect x="290" y="884" width="44" height="44" rx="13" fill="url(#violet)"/>
+  <path d="M303 906 l7 7 13-16" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="350" y="897" class="node-title">GitHub Actions</text>
+  <text x="350" y="922" class="copy">OIDC authenticated</text>
+  <text x="350" y="940" class="small">PR plan • main deploy</text>
+
+  <rect x="645" y="866" width="305" height="82" rx="13" fill="#ffffff" stroke="#bdc4ee" stroke-width="1.8"/>
+  <rect x="665" y="884" width="44" height="44" rx="13" fill="#e9ebff"/>
+  <path d="M677 897 h20 v18 h-20 z M682 902 h10 M682 907 h10" fill="none" stroke="#5368c8" stroke-width="2"/>
+  <text x="725" y="897" class="node-title">Snowflake DCM</text>
+  <text x="725" y="922" class="copy">DEV project definitions</text>
+  <text x="725" y="940" class="small">Plans and deploys changes</text>
+  <path d="M535 907 H637" class="flow"/>
+  <path d="M797 866 V800 H1098 V703" class="deploy"/>
+  <rect x="892" y="780" width="200" height="23" rx="11" fill="#edf0ff"/>
+  <text x="909" y="796" class="small" fill="#5368c8">Manages Snowflake objects</text>
+
+  <rect x="1435" y="825" width="295" height="160" rx="15" fill="#ffffff" stroke="#c7d4df" stroke-width="1.8"/>
+  <rect x="1455" y="846" width="44" height="44" rx="13" fill="#edf2f7"/>
+  <path d="M1465 858 h24 v20 h-24 z M1469 854 h24 v20" fill="none" stroke="#60778a" stroke-width="2"/>
+  <text x="1514" y="862" class="node-title">Local sandbox</text>
+  <text x="1460" y="918" class="copy">MinIO is an optional</text>
+  <text x="1460" y="941" class="copy">S3-compatible local store.</text>
+  <text x="1460" y="966" class="small">Not AWS or production flow</text>
+
+  <rect x="50" y="1020" width="1700" height="125" rx="16" fill="#1e3347"/>
+  <text x="80" y="1054" class="security-heading" font-size="12" font-weight="800" letter-spacing="1.8">SECURITY &amp; OPERATIONS / EVERY STEP</text>
+  <line x1="80" y1="1070" x2="1720" y2="1070" stroke="#40586d" stroke-width="1"/>
+  <circle cx="100" cy="1103" r="13" fill="#f0a24c"/>
+  <path d="M100 1095 v16 M94 1101 l6-6 6 6" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <text x="124" y="1108" class="security-label" font-size="13">Least-privilege IAM</text>
+  <circle cx="405" cy="1103" r="13" fill="#48b99e"/>
+  <path d="M398 1103 l5 5 10-11" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="429" y="1108" class="security-label" font-size="13">Private, encrypted S3</text>
+  <circle cx="735" cy="1103" r="13" fill="#56a8ee"/>
+  <path d="M735 1095 v16 M728 1103 h14 M730 1098 l10 10 M740 1098 l-10 10" stroke="#ffffff" stroke-width="1.7"/>
+  <text x="759" y="1108" class="security-label" font-size="13">Snowflake integration role</text>
+  <circle cx="1105" cy="1103" r="13" fill="#8575eb"/>
+  <path d="M1099 1103 l4 4 8-9" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+  <text x="1129" y="1108" class="security-label" font-size="13">GitHub OIDC / secrets</text>
+  <circle cx="1434" cy="1103" r="13" fill="#ec8651"/>
+  <path d="M1427 1103 h14 M1434 1096 v14" stroke="#ffffff" stroke-width="2"/>
+  <text x="1458" y="1108" class="security-label" font-size="13">Audit logs / monitoring</text>
+  <text x="80" y="1132" class="security-heading" font-size="11">Glue / Athena require AWS setup; rotate and remove legacy credentials before use. Bucket names, roles, integrations, and environments are account-specific.</text>
+</svg>
